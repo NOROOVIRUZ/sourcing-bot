@@ -1,6 +1,11 @@
 # CHANGELOG — VUUI Archive (sourcing-bot)
 
 
+## v5.02 — 2026-12-22
+
+- 텔레그램 봇 워커(sourcing-bot.noroovirus-dev.workers.dev) 모든 응답에 `X-Robots-Tag: noindex, nofollow` 헤더 추가 — 검색엔진 색인 차단(규칙 14), 주간 전체 점검에서 발견
+- 푸터 버전 v5.01 → v5.02
+
 ## v5.01 — 2026-07-30
 
 - 검색엔진 색인 차단(noindex 메타) 적용 — docs/index.html + reports/ 보고서 HTML 3건 전부 `<head>` 최상단에 `<meta name="robots" content="noindex, nofollow">` 삽입 (검색 노출 방지)

@@ -25,7 +25,7 @@ function boardAuthed(req: Request, env: Env): boolean {
   return !!secret && secret === env.WEBHOOK_SECRET;
 }
 
-export default {
+const worker = {
   async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(req.url);
 
@@ -416,3 +416,15 @@ async function handleCommand(text: string, chatId: number, userId: number, tg: T
 
   await tg.sendMessage(chatId, `모르는 명령어야: ${cmd}\n/help 봐봐.`);
 }
+
+// 2026-12-22: 검색엔진 색인 차단(규칙 14) — 모든 응답에 X-Robots-Tag
+export default {
+  ...worker,
+  async fetch(req: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
+    const res = await worker.fetch(req, env, ctx);
+    if (res.status === 101) return res;
+    const out = new Response(res.body, res);
+    out.headers.set("X-Robots-Tag", "noindex, nofollow");
+    return out;
+  },
+};
